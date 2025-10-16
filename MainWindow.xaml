@@ -1,0 +1,39 @@
+<Window x:Class="BRDesktopAssistant.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Б&Р Ассистент — Desktop (v2)" Height="720" Width="1040" MinHeight="560" MinWidth="880"
+        Icon="Assets/br.ico" WindowStartupLocation="CenterScreen">
+  <Grid Background="#0f172a">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Margin="16" Grid.Row="0">
+      <Button Content="Счёт" Margin="0,0,8,0" Padding="12,6" Click="Invoice_Click"/>
+      <Button Content="Накладная" Margin="0,0,8,0" Padding="12,6" Click="Waybill_Click"/>
+      <Button Content="Акт" Margin="0,0,8,0" Padding="12,6" Click="Act_Click"/>
+      <Separator Width="20"/>
+      <ToggleButton x:Name="SttToggle" Content="🎙️ Распознавание" Margin="0,0,8,0" Padding="12,6" Checked="SttToggle_Checked" Unchecked="SttToggle_Unchecked"/>
+      <ToggleButton x:Name="TtsToggle" Content="🔊 Озвучка" Margin="0,0,8,0" Padding="12,6" IsChecked="True"/>
+      <Separator Width="20"/>
+      <Button Content="⚡ Позвать Бир (Ctrl+Alt+B)" IsEnabled="False" Padding="12,6"/>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Name="HistoryScroll" VerticalScrollBarVisibility="Auto" Margin="16,0,16,0">
+      <StackPanel Name="HistoryPanel" />
+    </ScrollViewer>
+
+    <DockPanel Grid.Row="2" Margin="16">
+      <TextBox x:Name="PromptBox" DockPanel.Dock="Left" Height="60" FontSize="16"
+               Background="#111827" Foreground="#e5e7eb" BorderBrush="#374151" BorderThickness="1"
+               Padding="10" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Center"
+               ToolTip="Введите запрос и нажмите Enter"/>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="8,0,0,0">
+        <Button x:Name="SendBtn" Content="Отправить" Width="140" Height="60" Click="SendBtn_Click"
+                Background="#2563eb" Foreground="White" BorderBrush="#2563eb"/>
+      </StackPanel>
+    </DockPanel>
+  </Grid>
+</Window>
